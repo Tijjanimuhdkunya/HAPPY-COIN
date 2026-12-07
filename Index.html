@@ -1,0 +1,322 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HAPPY COIN</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+ font-family:Arial,sans-serif;
+ background:#071B15;
+ color:#fff;
+ padding-bottom:100px;
+}
+
+.header{
+ display:flex;
+ align-items:center;
+ gap:12px;
+ padding:22px 18px;
+}
+
+.logo{
+ width:54px;
+ height:54px;
+ border-radius:17px;
+ background:linear-gradient(135deg,#FFB04A,#F47B24);
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ color:#09271D;
+ font-size:34px;
+ font-weight:900;
+ box-shadow:0 5px 20px #f49a3540;
+}
+
+.brand h1{
+ font-size:22px;
+ letter-spacing:1px;
+}
+
+.brand p{
+ color:#A1B7AA;
+ font-size:11px;
+ margin-top:5px;
+}
+
+.container{padding:8px 16px}
+
+.balance-card{
+ background:linear-gradient(140deg,#124A35,#09291F);
+ border:1px solid #286447;
+ border-radius:22px;
+ padding:24px 20px;
+}
+
+.small-title{
+ color:#A9C3B4;
+ font-size:13px;
+}
+
+.balance{
+ font-size:38px;
+ font-weight:800;
+ margin:12px 0;
+}
+
+.coin-name{
+ color:#F6A044;
+ font-size:13px;
+ font-weight:bold;
+}
+
+.coin-mark{
+ width:75px;
+ height:75px;
+ border-radius:50%;
+ border:5px solid #F6A044;
+ background:linear-gradient(145deg,#194E38,#09291F);
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ color:#FFAD45;
+ font-size:38px;
+ font-weight:900;
+ margin:18px auto;
+ box-shadow:0 0 22px #f49a3530;
+}
+
+.mining-btn{
+ width:100%;
+ padding:17px;
+ border:0;
+ border-radius:13px;
+ background:linear-gradient(90deg,#FFB347,#F47D27);
+ color:#10251A;
+ font-size:16px;
+ font-weight:800;
+ letter-spacing:1px;
+}
+
+.section-title{
+ font-size:17px;
+ margin:25px 2px 13px;
+}
+
+.stats{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:12px;
+}
+
+.stat-card{
+ background:#102D22;
+ border:1px solid #244A37;
+ border-radius:16px;
+ padding:17px;
+}
+
+.stat-label{
+ color:#9BB4A5;
+ font-size:12px;
+}
+
+.stat-value{
+ font-size:20px;
+ font-weight:bold;
+ color:#F5A044;
+ margin-top:10px;
+}
+
+.progress-card{
+ margin-top:14px;
+ padding:18px;
+ background:#102D22;
+ border:1px solid #244A37;
+ border-radius:16px;
+}
+
+.progress-line{
+ height:8px;
+ background:#294638;
+ border-radius:20px;
+ margin-top:14px;
+ overflow:hidden;
+}
+
+.progress-fill{
+ width:0%;
+ height:100%;
+ background:#F6A044;
+}
+
+.mining-info{
+ display:flex;
+ justify-content:space-between;
+ margin-top:12px;
+ color:#A9BDAF;
+ font-size:12px;
+}
+
+.bottom-nav{
+ position:fixed;
+ bottom:0;
+ left:0;
+ width:100%;
+ background:#0B251B;
+ border-top:1px solid #294638;
+ display:grid;
+ grid-template-columns:repeat(4,1fr);
+ padding:12px 4px 17px;
+ z-index:10;
+}
+
+.nav-item{
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ gap:6px;
+ color:#A4B8AA;
+ font-size:10px;
+ font-weight:bold;
+}
+
+.nav-icon{
+ width:30px;
+ height:30px;
+ border-radius:10px;
+ background:#183B2B;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ color:#F6A044;
+ font-size:15px;
+}
+
+.nav-item:active{color:#F6A044}
+
+.footer{
+ text-align:center;
+ color:#718D7D;
+ font-size:11px;
+ padding:25px 10px;
+}
+</style>
+</head>
+
+<body>
+
+<header class="header">
+ <div class="logo">H</div>
+ <div class="brand">
+  <h1>HAPPY COIN</h1>
+  <p>MINE HAPPINESS, EARN THE FUTURE.</p>
+ </div>
+</header>
+
+<main class="container">
+
+ <section class="balance-card">
+  <div class="small-title">TOTAL BALANCE</div>
+  <div class="balance">0.00</div>
+  <div class="coin-name">HAPPY COINS</div>
+
+  <div class="coin-mark">H</div>
+
+  <button class="mining-btn" onclick="startMining()">
+   START MINING
+  </button>
+ </section>
+
+ <h2 class="section-title">Mining Overview</h2>
+
+ <section class="stats">
+  <div class="stat-card">
+   <div class="stat-label">MINING POWER</div>
+   <div class="stat-value">0.00</div>
+   <div class="stat-label">HAPPY / HOUR</div>
+  </div>
+
+  <div class="stat-card">
+   <div class="stat-label">MINING STATUS</div>
+   <div class="stat-value" id="status">Inactive</div>
+   <div class="stat-label">Your account</div>
+  </div>
+ </section>
+
+ <section class="progress-card">
+  <div class="stat-label">MINING PROGRESS</div>
+  <div class="progress-line">
+   <div class="progress-fill"></div>
+  </div>
+  <div class="mining-info">
+   <span>Session progress</span>
+   <span>0%</span>
+  </div>
+ </section>
+
+ <h2 class="section-title">Your Activities</h2>
+
+ <section class="stats">
+  <div class="stat-card">
+   <div class="stat-label">TOTAL INVITES</div>
+   <div class="stat-value">0</div>
+  </div>
+  <div class="stat-card">
+   <div class="stat-label">TOTAL REWARDS</div>
+   <div class="stat-value">0</div>
+  </div>
+ </section>
+
+ <div class="footer">
+  HAPPY COIN © 2026<br>
+  Mine Happiness, Earn the Future.
+ </div>
+
+</main>
+
+<nav class="bottom-nav">
+
+ <div class="nav-item" onclick="openPage('Invite Friends')">
+  <div class="nav-icon">+</div>
+  <span>INVITE</span>
+ </div>
+
+ <div class="nav-item" onclick="openPage('Lucky Spin')">
+  <div class="nav-icon">S</div>
+  <span>SPIN</span>
+ </div>
+
+ <div class="nav-item" onclick="openPage('Leaderboard')">
+  <div class="nav-icon">L</div>
+  <span>LEADER</span>
+ </div>
+
+ <div class="nav-item" onclick="openPage('Wallet')">
+  <div class="nav-icon">W</div>
+  <span>WALLET</span>
+ </div>
+
+</nav>
+
+<script>
+const tg = window.Telegram.WebApp;
+tg.ready();
+tg.expand();
+
+function startMining(){
+ alert("Mining system will be activated after backend integration.");
+}
+
+function openPage(name){
+ alert(name + " will be available soon.");
+}
+</script>
+
+</body>
+</html>
