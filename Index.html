@@ -13,7 +13,7 @@
 body{
  font-family:Arial,sans-serif;
  background:#071B15;
- color:#fff;
+ color:white;
  padding-bottom:100px;
 }
 
@@ -25,31 +25,22 @@ body{
 }
 
 .logo{
- width:54px;
- height:54px;
+ width:54px;height:54px;
  border-radius:17px;
  background:linear-gradient(135deg,#FFB04A,#F47B24);
- display:flex;
- align-items:center;
+ display:flex;align-items:center;
  justify-content:center;
  color:#09271D;
- font-size:34px;
- font-weight:900;
- box-shadow:0 5px 20px #f49a3540;
+ font-size:34px;font-weight:900;
 }
 
-.brand h1{
- font-size:22px;
- letter-spacing:1px;
-}
-
-.brand p{
- color:#A1B7AA;
- font-size:11px;
- margin-top:5px;
-}
+.brand h1{font-size:22px;letter-spacing:1px}
+.brand p{color:#A1B7AA;font-size:11px;margin-top:5px}
 
 .container{padding:8px 16px}
+
+.page{display:none}
+.page.active{display:block}
 
 .balance-card{
  background:linear-gradient(140deg,#124A35,#09291F);
@@ -58,55 +49,35 @@ body{
  padding:24px 20px;
 }
 
-.small-title{
- color:#A9C3B4;
- font-size:13px;
-}
+.small-title{color:#A9C3B4;font-size:13px}
 
 .balance{
- font-size:38px;
- font-weight:800;
+ font-size:38px;font-weight:800;
  margin:12px 0;
 }
 
-.coin-name{
- color:#F6A044;
- font-size:13px;
- font-weight:bold;
-}
+.coin-name{color:#F6A044;font-size:13px;font-weight:bold}
 
 .coin-mark{
- width:75px;
- height:75px;
+ width:75px;height:75px;
  border-radius:50%;
  border:5px solid #F6A044;
  background:linear-gradient(145deg,#194E38,#09291F);
- display:flex;
- align-items:center;
+ display:flex;align-items:center;
  justify-content:center;
- color:#FFAD45;
- font-size:38px;
- font-weight:900;
- margin:18px auto;
- box-shadow:0 0 22px #f49a3530;
+ color:#FFAD45;font-size:38px;
+ font-weight:900;margin:18px auto;
 }
 
 .mining-btn{
- width:100%;
- padding:17px;
- border:0;
- border-radius:13px;
+ width:100%;padding:17px;
+ border:0;border-radius:13px;
  background:linear-gradient(90deg,#FFB347,#F47D27);
- color:#10251A;
- font-size:16px;
+ color:#10251A;font-size:16px;
  font-weight:800;
- letter-spacing:1px;
 }
 
-.section-title{
- font-size:17px;
- margin:25px 2px 13px;
-}
+.section-title{font-size:17px;margin:25px 2px 13px}
 
 .stats{
  display:grid;
@@ -121,91 +92,98 @@ body{
  padding:17px;
 }
 
-.stat-label{
- color:#9BB4A5;
- font-size:12px;
-}
+.stat-label{color:#9BB4A5;font-size:12px}
 
 .stat-value{
- font-size:20px;
- font-weight:bold;
- color:#F5A044;
- margin-top:10px;
+ font-size:20px;font-weight:bold;
+ color:#F5A044;margin-top:10px;
 }
 
 .progress-card{
- margin-top:14px;
- padding:18px;
+ margin-top:14px;padding:18px;
  background:#102D22;
  border:1px solid #244A37;
  border-radius:16px;
 }
 
 .progress-line{
- height:8px;
- background:#294638;
- border-radius:20px;
- margin-top:14px;
+ height:8px;background:#294638;
+ border-radius:20px;margin-top:14px;
  overflow:hidden;
 }
 
 .progress-fill{
- width:0%;
- height:100%;
+ width:0%;height:100%;
  background:#F6A044;
 }
 
 .mining-info{
- display:flex;
- justify-content:space-between;
- margin-top:12px;
- color:#A9BDAF;
+ display:flex;justify-content:space-between;
+ margin-top:12px;color:#A9BDAF;
  font-size:12px;
+}
+
+.panel{
+ background:#102D22;
+ border:1px solid #244A37;
+ border-radius:17px;
+ padding:20px;
+ margin-bottom:13px;
+}
+
+.panel h3{color:#F6A044;margin-bottom:10px}
+.panel p{color:#A9BDAF;font-size:13px;line-height:1.7}
+
+.action-btn{
+ width:100%;padding:14px;
+ border:0;border-radius:12px;
+ background:#F6A044;color:#10251A;
+ font-weight:bold;margin-top:15px;
+}
+
+.page-heading{
+ font-size:23px;
+ margin:12px 0 20px;
+}
+
+.footer{
+ text-align:center;color:#718D7D;
+ font-size:11px;padding:25px 10px;
 }
 
 .bottom-nav{
  position:fixed;
- bottom:0;
- left:0;
- width:100%;
+ bottom:0;left:0;width:100%;
  background:#0B251B;
  border-top:1px solid #294638;
  display:grid;
- grid-template-columns:repeat(4,1fr);
- padding:12px 4px 17px;
- z-index:10;
+ grid-template-columns:repeat(5,1fr);
+ padding:10px 2px 17px;
+ z-index:100;
 }
 
 .nav-item{
- display:flex;
- flex-direction:column;
- align-items:center;
- gap:6px;
- color:#A4B8AA;
- font-size:10px;
- font-weight:bold;
+ display:flex;flex-direction:column;
+ align-items:center;gap:5px;
+ color:#A4B8AA;font-size:9px;
+ font-weight:bold;cursor:pointer;
 }
 
 .nav-icon{
- width:30px;
- height:30px;
+ width:32px;height:32px;
  border-radius:10px;
  background:#183B2B;
- display:flex;
- justify-content:center;
- align-items:center;
- color:#F6A044;
- font-size:15px;
+ display:flex;justify-content:center;
+ align-items:center;color:#F6A044;
+ font-size:17px;
 }
 
-.nav-item:active{color:#F6A044}
-
-.footer{
- text-align:center;
- color:#718D7D;
- font-size:11px;
- padding:25px 10px;
+.nav-item.active{color:#F6A044}
+.nav-item.active .nav-icon{
+ background:#F6A044;color:#10251A;
 }
+
+button{cursor:pointer}
 </style>
 </head>
 
@@ -221,17 +199,20 @@ body{
 
 <main class="container">
 
- <section class="balance-card">
+<!-- HOME PAGE -->
+<section class="page active" id="home">
+
+ <div class="balance-card">
   <div class="small-title">TOTAL BALANCE</div>
   <div class="balance">0.00</div>
-  <div class="coin-name">HAPPY COINS</div>
+  <div class="coin-name">$HAPPY COINS</div>
 
   <div class="coin-mark">H</div>
 
   <button class="mining-btn" onclick="startMining()">
    START MINING
   </button>
- </section>
+ </div>
 
  <h2 class="section-title">Mining Overview</h2>
 
@@ -239,7 +220,7 @@ body{
   <div class="stat-card">
    <div class="stat-label">MINING POWER</div>
    <div class="stat-value">0.00</div>
-   <div class="stat-label">HAPPY / HOUR</div>
+   <div class="stat-label">$HAPPY / HOUR</div>
   </div>
 
   <div class="stat-card">
@@ -267,6 +248,7 @@ body{
    <div class="stat-label">TOTAL INVITES</div>
    <div class="stat-value">0</div>
   </div>
+
   <div class="stat-card">
    <div class="stat-label">TOTAL REWARDS</div>
    <div class="stat-value">0</div>
@@ -278,45 +260,190 @@ body{
   Mine Happiness, Earn the Future.
  </div>
 
+</section>
+
+
+<!-- TASK PAGE -->
+<section class="page" id="task">
+
+ <h2 class="page-heading">Daily Tasks</h2>
+
+ <div class="panel">
+  <h3>Complete Tasks</h3>
+  <p>Complete daily activities and earn extra $HAPPY rewards.</p>
+ </div>
+
+ <div class="panel">
+  <h3>Daily Check-in</h3>
+  <p>Visit HAPPY COIN every day to maintain your streak.</p>
+  <button class="action-btn" onclick="comingSoon()">
+   CHECK IN
+  </button>
+ </div>
+
+ <div class="panel">
+  <h3>Community Tasks</h3>
+  <p>Join our community and participate in available activities.</p>
+  <button class="action-btn" onclick="comingSoon()">
+   VIEW TASKS
+  </button>
+ </div>
+
+</section>
+
+
+<!-- INVITE PAGE -->
+<section class="page" id="invite">
+
+ <h2 class="page-heading">Invite Friends</h2>
+
+ <div class="panel">
+  <h3>Invite & Earn</h3>
+  <p>Invite your friends to HAPPY COIN and earn additional mining rewards.</p>
+ </div>
+
+ <div class="panel">
+  <div class="stat-label">YOUR TOTAL INVITES</div>
+  <div class="balance">0</div>
+  <div class="stat-label">FRIENDS JOINED</div>
+ </div>
+
+ <div class="panel">
+  <h3>Your Referral Link</h3>
+  <p>Your personal invitation link will appear here after backend integration.</p>
+  <button class="action-btn" onclick="comingSoon()">
+   COPY INVITE LINK
+  </button>
+ </div>
+
+</section>
+
+
+<!-- LEADERBOARD PAGE -->
+<section class="page" id="leaderboard">
+
+ <h2 class="page-heading">Leaderboard</h2>
+
+ <div class="panel">
+  <h3>Top Miners</h3>
+  <p>Discover the top HAPPY COIN miners and compete for rewards.</p>
+ </div>
+
+ <div class="panel">
+  <div class="stat-label">YOUR RANK</div>
+  <div class="balance">#---</div>
+  <div class="stat-label">Leaderboard ranking will appear here.</div>
+ </div>
+
+ <div class="panel">
+  <h3>TOP 300 MINERS</h3>
+  <p>Leaderboard data will be connected to the database.</p>
+ </div>
+
+</section>
+
+
+<!-- WALLET PAGE -->
+<section class="page" id="wallet">
+
+ <h2 class="page-heading">My Wallet</h2>
+
+ <div class="balance-card">
+  <div class="small-title">TOTAL $HAPPY BALANCE</div>
+  <div class="balance">0.00</div>
+  <div class="coin-name">HAPPY COIN</div>
+ </div>
+
+ <h2 class="section-title">Wallet Information</h2>
+
+ <div class="panel">
+  <h3>Available Balance</h3>
+  <p>0.00 $HAPPY</p>
+ </div>
+
+ <div class="panel">
+  <h3>Withdraw</h3>
+  <p>Your withdrawal feature will be available after wallet integration.</p>
+  <button class="action-btn" onclick="comingSoon()">
+   WITHDRAW
+  </button>
+ </div>
+
+ <div class="panel">
+  <h3>Transaction History</h3>
+  <p>No transactions yet.</p>
+ </div>
+
+</section>
+
 </main>
 
+
+<!-- BOTTOM NAVIGATION -->
 <nav class="bottom-nav">
 
- <div class="nav-item" onclick="openPage('Invite Friends')">
+ <div class="nav-item active" onclick="openPage('home',this)">
+  <div class="nav-icon">⌂</div>
+  <span>HOME</span>
+ </div>
+
+ <div class="nav-item" onclick="openPage('task',this)">
+  <div class="nav-icon">✓</div>
+  <span>TASK</span>
+ </div>
+
+ <div class="nav-item" onclick="openPage('invite',this)">
   <div class="nav-icon">+</div>
   <span>INVITE</span>
  </div>
 
- <div class="nav-item" onclick="openPage('Lucky Spin')">
-  <div class="nav-icon">S</div>
-  <span>SPIN</span>
+ <div class="nav-item" onclick="openPage('leaderboard',this)">
+  <div class="nav-icon">♛</div>
+  <span>LEADERBOARD</span>
  </div>
 
- <div class="nav-item" onclick="openPage('Leaderboard')">
-  <div class="nav-icon">L</div>
-  <span>LEADER</span>
- </div>
-
- <div class="nav-item" onclick="openPage('Wallet')">
-  <div class="nav-icon">W</div>
+ <div class="nav-item" onclick="openPage('wallet',this)">
+  <div class="nav-icon">◈</div>
   <span>WALLET</span>
  </div>
 
 </nav>
 
+
 <script>
+
 const tg = window.Telegram.WebApp;
+
 tg.ready();
 tg.expand();
+
+function openPage(page,element){
+
+ document.querySelectorAll('.page').forEach(function(p){
+  p.classList.remove('active');
+ });
+
+ document.getElementById(page).classList.add('active');
+
+ document.querySelectorAll('.nav-item').forEach(function(item){
+  item.classList.remove('active');
+ });
+
+ element.classList.add('active');
+
+ window.scrollTo(0,0);
+}
 
 function startMining(){
  alert("Mining system will be activated after backend integration.");
 }
 
-function openPage(name){
- alert(name + " will be available soon.");
+function comingSoon(){
+ alert("This feature will be available after backend integration.");
 }
+
 </script>
 
 </body>
-</html>
+ </html>
+                            
